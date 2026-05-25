@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wirin Karakan — Finance Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f7f4ef;
+    --ink: #1a1612;
+    --muted: #8a8278;
+    --border: #d9d4cc;
+    --accent: #2a5c45;
+    --accent-light: #e8f0ec;
+    --surface: #ffffff;
+    --gold: #b8860b;
+    --gold-light: #fdf6e3;
+    --danger: #c0392b;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--bg); color: var(--ink); font-family: 'DM Sans', sans-serif; font-weight: 300; min-height: 100vh; overflow-x: hidden; }
+
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.1rem 3rem;
+    background: rgba(247,244,239,0.92); backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-name { font-family: 'Instrument Serif', serif; font-size: 1.05rem; color: var(--ink); }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a { font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.08em; color: var(--muted); text-decoration: none; text-transform: uppercase; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--accent); }
+
+  .hero {
+    min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr;
+    align-items: center; padding: 7rem 3rem 4rem; gap: 4rem;
+    max-width: 1200px; margin: 0 auto;
+  }
+  .hero-eyebrow { font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.15em; color: var(--accent); text-transform: uppercase; margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.75rem; }
+  .hero-eyebrow::before { content: ''; display: inline-block; width: 28px; height: 1px; background: var(--accent); }
+  .hero h1 { font-family: 'Instrument Serif', serif; font-size: clamp(2.8rem, 5vw, 4.5rem); font-weight: 400; line-height: 1.1; letter-spacing: -0.02em; margin-bottom: 1.5rem; }
+  .hero h1 em { font-style: italic; color: var(--accent); }
+  .hero-bio { font-size: 1rem; color: var(--muted); line-height: 1.75; max-width: 400px; margin-bottom: 2.5rem; }
+
+  .hero-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-bottom: 2.5rem; }
+  .stat { border-left: 2px solid var(--accent); padding-left: 0.75rem; }
+  .stat-num { font-family: 'Instrument Serif', serif; font-size: 1.5rem; color: var(--ink); line-height: 1; margin-bottom: 0.2rem; }
+  .stat-label { font-family: 'DM Mono', monospace; font-size: 10px; color: var(--muted); letter-spacing: 0.06em; text-transform: uppercase; }
+
+  .hero-cta { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn { font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; padding: 0.8rem 1.75rem; border: 1px solid var(--border); background: transparent; color: var(--ink); cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 0.5rem; transition: all 0.2s; border-radius: 2px; }
+  .btn:hover { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  .btn-primary { background: var(--accent); color: white; border-color: var(--accent); }
+  .btn-primary:hover { background: #1e4433; border-color: #1e4433; color: white; }
+
+  .hero-right { display: flex; flex-direction: column; gap: 0.75rem; }
+  .skill-area { background: var(--surface); border: 1px solid var(--border); padding: 1.25rem 1.5rem; border-radius: 4px; }
+  .skill-area-label { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.75rem; }
+  .skill-pills { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .pill { font-family: 'DM Mono', monospace; font-size: 11px; padding: 0.25rem 0.65rem; background: var(--bg); border: 1px solid var(--border); color: var(--muted); border-radius: 2px; }
+
+  #projects { padding: 6rem 3rem; max-width: 1200px; margin: 0 auto; }
+  .section-header { display: flex; align-items: baseline; gap: 1.5rem; margin-bottom: 3rem; border-bottom: 1px solid var(--border); padding-bottom: 1.25rem; }
+  .section-title { font-family: 'Instrument Serif', serif; font-size: 2rem; font-weight: 400; color: var(--ink); }
+  .section-mono { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--muted); letter-spacing: 0.08em; }
+
+  .project-row {
+    display: grid; grid-template-columns: 60px 1fr auto;
+    gap: 2rem; align-items: start;
+    padding: 2rem 0; border-bottom: 1px solid var(--border);
+    cursor: pointer; transition: all 0.15s; border-radius: 4px; position: relative;
+  }
+  .project-row:hover { background: var(--surface); padding-left: 1rem; padding-right: 1rem; margin: 0 -1rem; }
+
+  .project-num { font-family: 'Instrument Serif', serif; font-size: 2rem; color: var(--border); line-height: 1; padding-top: 0.15rem; }
+  .project-subject { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.35rem; }
+  .project-title { font-family: 'Instrument Serif', serif; font-size: 1.35rem; font-weight: 400; color: var(--ink); margin-bottom: 0.5rem; line-height: 1.25; }
+  .project-desc { font-size: 0.875rem; color: var(--muted); line-height: 1.65; max-width: 600px; margin-bottom: 0.875rem; }
+  .project-tags { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+  .tag { font-family: 'DM Mono', monospace; font-size: 10px; padding: 0.2rem 0.55rem; border: 1px solid var(--border); color: var(--muted); border-radius: 2px; letter-spacing: 0.04em; }
+  .tag-green { border-color: var(--accent); color: var(--accent); background: var(--accent-light); }
+
+  .project-right { display: flex; flex-direction: column; align-items: flex-end; gap: 0.6rem; padding-top: 0.15rem; }
+
+  /* GRADE BADGE */
+  .grade-badge {
+    font-family: 'DM Mono', monospace; font-size: 11px; font-weight: 500;
+    padding: 0.3rem 0.7rem; border-radius: 3px; letter-spacing: 0.04em;
+    white-space: nowrap;
+  }
+  .grade-hd { background: #fdf6e3; border: 1px solid #e8d090; color: #8a6500; }
+  .grade-perfect { background: #e8f5ee; border: 1px solid #a3d4b5; color: #1e6640; }
+  .grade-bonus { background: #2a5c45; color: white; border: 1px solid #2a5c45; }
+  .grade-pending { background: var(--bg); border: 1px solid var(--border); color: var(--muted); }
+
+  .lock-icon { width: 28px; height: 28px; border: 1px solid var(--border); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--muted); font-size: 12px; flex-shrink: 0; }
+  .file-count { font-family: 'DM Mono', monospace; font-size: 10px; color: var(--muted); letter-spacing: 0.05em; white-space: nowrap; }
+
+  /* MODAL */
+  .modal-backdrop { position: fixed; inset: 0; background: rgba(26,22,18,0.7); backdrop-filter: blur(8px); z-index: 200; display: none; align-items: center; justify-content: center; padding: 2rem; }
+  .modal-backdrop.open { display: flex; }
+  .modal { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; width: 100%; max-width: 560px; padding: 2.5rem; position: relative; max-height: 90vh; overflow-y: auto; }
+  .modal-close { position: absolute; top: 1.25rem; right: 1.25rem; background: none; border: none; color: var(--muted); cursor: pointer; font-size: 1.1rem; line-height: 1; transition: color 0.2s; padding: 0.25rem; }
+  .modal-close:hover { color: var(--ink); }
+  .modal-subject { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.4rem; }
+  .modal h2 { font-family: 'Instrument Serif', serif; font-size: 1.5rem; font-weight: 400; margin-bottom: 0.5rem; color: var(--ink); line-height: 1.2; padding-right: 2rem; }
+  .modal-grade { margin-bottom: 0.875rem; }
+  .modal-desc { font-size: 0.875rem; color: var(--muted); line-height: 1.65; margin-bottom: 1.5rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--border); }
+
+  .pw-label { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); display: block; margin-bottom: 0.5rem; }
+  .pw-row { display: flex; gap: 0; margin-bottom: 0.5rem; }
+  .pw-row input { flex: 1; background: var(--bg); border: 1px solid var(--border); border-right: none; color: var(--ink); font-family: 'DM Mono', monospace; font-size: 13px; padding: 0.75rem 1rem; outline: none; letter-spacing: 0.05em; border-radius: 2px 0 0 2px; transition: border-color 0.2s; }
+  .pw-row input:focus { border-color: var(--accent); }
+  .pw-row button { background: var(--accent); border: 1px solid var(--accent); color: white; font-family: 'DM Mono', monospace; font-size: 11px; font-weight: 500; padding: 0.75rem 1.25rem; cursor: pointer; letter-spacing: 0.06em; text-transform: uppercase; border-radius: 0 2px 2px 0; transition: all 0.2s; }
+  .pw-row button:hover { background: #1e4433; }
+  .pw-error { font-family: 'DM Mono', monospace; font-size: 10px; color: var(--danger); display: none; }
+  .pw-error.show { display: block; }
+
+  .unlocked-banner { display: none; align-items: center; gap: 0.5rem; font-family: 'DM Mono', monospace; font-size: 11px; color: var(--accent); margin-bottom: 0.875rem; }
+  .unlocked-banner.show { display: flex; }
+  .files-section { display: none; }
+  .files-section.show { display: block; }
+  .files-label { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.75rem; }
+
+  .file-link { display: flex; align-items: center; gap: 0.875rem; padding: 0.875rem 1rem; border: 1px solid var(--border); color: var(--ink); text-decoration: none; font-size: 0.875rem; margin-bottom: 0.5rem; transition: all 0.2s; background: var(--bg); border-radius: 2px; }
+  .file-link:hover { border-color: var(--accent); background: var(--accent-light); color: var(--accent); }
+  .file-type-badge { font-family: 'DM Mono', monospace; font-size: 9px; padding: 0.2rem 0.45rem; border-radius: 2px; font-weight: 500; letter-spacing: 0.06em; flex-shrink: 0; }
+  .ft-pdf { background: #fde8e8; color: #c0392b; }
+  .ft-docx { background: #e8eeff; color: #2563eb; }
+  .ft-pptx { background: #fff4e8; color: #c2610c; }
+  .ft-xlsx { background: #e8f5e8; color: #166534; }
+  .ft-ipynb { background: #f3e8ff; color: #7c3aed; }
+
+  #about { background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 6rem 3rem; }
+  .about-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; }
+  .about-text { font-size: 1rem; line-height: 1.8; color: #444; margin-bottom: 1rem; }
+  .about-education { border-left: 2px solid var(--accent); padding: 1rem 0 1rem 1.25rem; margin-top: 1.5rem; }
+  .edu-school { font-family: 'Instrument Serif', serif; font-size: 1.1rem; color: var(--ink); margin-bottom: 0.2rem; }
+  .edu-degree { font-size: 0.875rem; color: var(--muted); margin-bottom: 0.15rem; }
+  .edu-year { font-family: 'DM Mono', monospace; font-size: 10px; color: var(--accent); letter-spacing: 0.08em; }
+
+  #contact { padding: 6rem 3rem; max-width: 1200px; margin: 0 auto; }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+  .contact-tagline { font-family: 'Instrument Serif', serif; font-size: 2rem; font-weight: 400; line-height: 1.2; color: var(--ink); margin-bottom: 1rem; }
+  .contact-sub { font-size: 0.9rem; color: var(--muted); line-height: 1.65; }
+  .contact-links { display: flex; flex-direction: column; gap: 0.75rem; }
+  .contact-item { display: flex; align-items: center; justify-content: space-between; padding: 1rem 1.25rem; border: 1px solid var(--border); background: var(--surface); text-decoration: none; color: var(--ink); border-radius: 4px; transition: all 0.2s; font-size: 0.9rem; }
+  .contact-item:hover { border-color: var(--accent); color: var(--accent); }
+  .contact-item-label { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.15rem; }
+
+  footer { border-top: 1px solid var(--border); padding: 1.75rem 3rem; display: flex; justify-content: space-between; align-items: center; background: var(--surface); }
+  footer p { font-family: 'DM Mono', monospace; font-size: 10px; color: var(--muted); letter-spacing: 0.05em; }
+
+  .admin-fab { position: fixed; bottom: 1.5rem; right: 1.5rem; z-index: 150; background: var(--surface); border: 1px solid var(--border); color: var(--muted); font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; padding: 0.6rem 1rem; cursor: pointer; border-radius: 3px; transition: all 0.2s; }
+  .admin-fab:hover { color: var(--accent); border-color: var(--accent); }
+
+  .admin-panel { position: fixed; right: 0; top: 0; bottom: 0; width: 440px; background: var(--surface); border-left: 1px solid var(--border); z-index: 300; display: none; flex-direction: column; overflow-y: auto; box-shadow: -8px 0 32px rgba(0,0,0,0.08); }
+  .admin-panel.open { display: flex; }
+  .admin-header { padding: 1.5rem; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; background: var(--surface); z-index: 1; }
+  .admin-header h3 { font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); }
+  .admin-body { padding: 1.5rem; flex: 1; }
+  .form-group { margin-bottom: 1.1rem; }
+  .form-label { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); display: block; margin-bottom: 0.4rem; }
+  .form-input { width: 100%; background: var(--bg); border: 1px solid var(--border); color: var(--ink); font-family: 'DM Sans', sans-serif; font-size: 14px; padding: 0.65rem 0.9rem; outline: none; border-radius: 2px; transition: border-color 0.2s; }
+  .form-input:focus { border-color: var(--accent); }
+  .form-input.mono { font-family: 'DM Mono', monospace; font-size: 12px; }
+  textarea.form-input { resize: vertical; min-height: 80px; }
+  .file-entry { display: flex; gap: 0.4rem; margin-bottom: 0.5rem; align-items: flex-start; }
+  .file-entry input { flex: 1; }
+  .btn-icon { background: none; border: 1px solid var(--border); color: var(--muted); padding: 0.65rem 0.75rem; cursor: pointer; font-size: 0.9rem; border-radius: 2px; transition: all 0.2s; flex-shrink: 0; }
+  .btn-icon:hover { border-color: var(--danger); color: var(--danger); }
+  .admin-proj-item { display: flex; align-items: center; justify-content: space-between; padding: 0.75rem 1rem; border: 1px solid var(--border); margin-bottom: 0.5rem; font-size: 13px; border-radius: 2px; transition: all 0.2s; }
+  .notice { font-family: 'DM Mono', monospace; font-size: 10px; color: #7a6200; line-height: 1.65; padding: 0.875rem 1rem; border: 1px solid #e8d090; margin-bottom: 1.5rem; border-radius: 2px; background: var(--gold-light); }
+
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.25rem; }
+    .hero { grid-template-columns: 1fr; padding: 6rem 1.25rem 3rem; }
+    .hero-stats { grid-template-columns: repeat(2, 1fr); }
+    .about-inner, .contact-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    #projects, #contact, footer { padding-left: 1.25rem; padding-right: 1.25rem; }
+    #about { padding: 4rem 1.25rem; }
+    .project-row { grid-template-columns: 44px 1fr auto; gap: 1rem; }
+    .admin-panel { width: 100%; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="nav-name">Wirin Karakan</span>
+  <ul class="nav-links">
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<div class="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow">Master of Finance (Extension) · UTS</div>
+    <h1>Where <em>finance</em><br>meets technology.</h1>
+    <p class="hero-bio">Master of Finance (Extension) graduate from UTS Business School with hands-on experience in equity valuation, quantitative analysis, and AI-integrated finance. Open to graduate opportunities in financial analytics, investment management, FinTech, corporate finance, and quantitative research.</p>
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="stat-num">5×</div>
+        <div class="stat-label">HD Grades</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">100%</div>
+        <div class="stat-label">Top Score</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">6</div>
+        <div class="stat-label">Projects</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">UTS</div>
+        <div class="stat-label">Business</div>
+      </div>
+    </div>
+    <div class="hero-cta">
+      <a href="#projects" class="btn btn-primary">View Projects →</a>
+      <a href="#contact" class="btn">Get in Touch</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="skill-area">
+      <div class="skill-area-label">Financial Analysis</div>
+      <div class="skill-pills">
+        <span class="pill">Equity Valuation</span><span class="pill">EV/EBITDA</span><span class="pill">Portfolio Optimisation</span><span class="pill">Capital Structure</span><span class="pill">Risk Modelling</span><span class="pill">WACC / CAPM</span>
+      </div>
+    </div>
+    <div class="skill-area">
+      <div class="skill-area-label">FinTech & AI</div>
+      <div class="skill-pills">
+        <span class="pill">NLP / Sentiment Analysis</span><span class="pill">Python</span><span class="pill">Machine Learning</span><span class="pill">Open Banking</span><span class="pill">RegTech</span><span class="pill">Algo Trading</span>
+      </div>
+    </div>
+    <div class="skill-area">
+      <div class="skill-area-label">Tools</div>
+      <div class="skill-pills">
+        <span class="pill">Jupyter / Python</span><span class="pill">Excel</span><span class="pill">NLTK / TextBlob</span><span class="pill">scikit-learn</span><span class="pill">yfinance</span><span class="pill">Pandas / NumPy</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section id="projects">
+  <div class="section-header">
+    <h2 class="section-title">Selected Projects</h2>
+    <span class="section-mono">// password protected · share on request</span>
+  </div>
+  <div id="projectsList"></div>
+</section>
+
+<section id="about">
+  <div class="about-inner">
+    <div>
+      <h2 class="section-title" style="margin-bottom:1.5rem;">About Me</h2>
+      <p class="about-text">I'm a finance graduate from UTS Business School with a strong focus on the intersection of traditional financial analysis and emerging financial technologies. My academic work spans equity valuation, quantitative portfolio construction, FinTech business model analysis, and AI-integrated finance.</p>
+      <p class="about-text">Through my studies I've developed hands-on experience applying Python and machine learning techniques to real financial datasets — from anomaly detection in time series to NLP sentiment analysis on ESG reports.</p>
+      <div class="about-education">
+        <div class="edu-school">University of Technology Sydney</div>
+        <div class="edu-degree">Master of Finance (Extension)</div>
+        <div class="edu-year">2024 – 2026 · UTS Business School</div>
+      </div>
+    </div>
+    <div>
+      <h3 style="font-family:'Instrument Serif',serif;font-size:1.35rem;font-weight:400;margin-bottom:1.25rem;">What I bring</h3>
+      <div style="display:flex;flex-direction:column;gap:1rem;">
+        <div style="padding:1.1rem 1.25rem;border:1px solid var(--border);border-radius:4px;background:var(--bg);">
+          <div style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:var(--accent);margin-bottom:0.4rem;">Analytical rigour</div>
+          <div style="font-size:0.875rem;color:var(--muted);line-height:1.6;">Comfortable building financial models from scratch — DCF, CAPM, WACC, EV/EBITDA — and critically verifying AI-generated outputs against first principles.</div>
+        </div>
+        <div style="padding:1.1rem 1.25rem;border:1px solid var(--border);border-radius:4px;background:var(--bg);">
+          <div style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:var(--accent);margin-bottom:0.4rem;">Technical fluency</div>
+          <div style="font-size:0.875rem;color:var(--muted);line-height:1.6;">Python-based financial analysis including time series modelling, NLP pipelines, and ML anomaly detection on live market data.</div>
+        </div>
+        <div style="padding:1.1rem 1.25rem;border:1px solid var(--border);border-radius:4px;background:var(--bg);">
+          <div style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:var(--accent);margin-bottom:0.4rem;">FinTech perspective</div>
+          <div style="font-size:0.875rem;color:var(--muted);line-height:1.6;">Deep understanding of open banking infrastructure, regulatory frameworks (CFPB §1033, CDR, PSD2), and the competitive dynamics shaping the industry.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="contact-grid">
+    <div>
+      <h2 class="contact-tagline">Open to graduate opportunities.</h2>
+      <p class="contact-sub">Interested in roles in financial analytics, FinTech, investment management, or quantitative research. Happy to walk through any project in detail — just reach out.</p>
+    </div>
+    <div class="contact-links">
+      <a href="mailto:vwirin@gmail.com" class="contact-item">
+        <div><div class="contact-item-label">Email</div><div>vwirin@gmail.com</div></div>
+        <span>↗</span>
+      </a>
+      <a href="https://www.linkedin.com/in/wirin-karakan-33175b27a" target="_blank" class="contact-item">
+        <div><div class="contact-item-label">LinkedIn</div><div>linkedin.com/in/wirin-karakan</div></div>
+        <span>↗</span>
+      </a>
+      <a href="https://github.com/wirinkarakan" target="_blank" class="contact-item">
+        <div><div class="contact-item-label">GitHub</div><div>github.com/wirinkarakan</div></div>
+        <span>↗</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2025 Wirin Karakan · UTS Business School</p>
+  <p>Projects password-protected · shared on request</p>
+</footer>
+
+<!-- MODAL -->
+<div class="modal-backdrop" id="modalBackdrop">
+  <div class="modal">
+    <button class="modal-close" id="modalClose">✕</button>
+    <div class="modal-subject" id="modalSubject"></div>
+    <h2 id="modalTitle"></h2>
+    <div class="modal-grade" id="modalGrade"></div>
+    <p class="modal-desc" id="modalDesc"></p>
+    <div id="modalUnlocked" style="display:none;">
+      <div class="unlocked-banner show">✓ Access granted — project files below</div>
+      <div class="files-section show" id="modalFiles"></div>
+    </div>
+    <div id="modalLocked">
+      <label class="pw-label" for="pwInput">Enter password to access files</label>
+      <div class="pw-row">
+        <input type="password" id="pwInput" placeholder="password" autocomplete="off" />
+        <button onclick="checkPw()">Unlock</button>
+      </div>
+      <p class="pw-error" id="pwError">Incorrect password — try again</p>
+    </div>
+  </div>
+</div>
+
+<button class="admin-fab" onclick="toggleAdmin()">⚙ Admin</button>
+
+<div class="admin-panel" id="adminPanel">
+  <div class="admin-header">
+    <h3>Admin Panel</h3>
+    <button class="modal-close" onclick="toggleAdmin()">✕</button>
+  </div>
+  <div class="admin-body">
+    <div class="notice">⚠ Paste your OneDrive "Anyone with link" URLs next to each file. Changes save to browser. Use Export to make permanent.</div>
+    <div class="form-group">
+      <label class="form-label">Portfolio password</label>
+      <input type="text" id="adminPw" class="form-input mono" />
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;">
+      <span class="form-label" style="margin:0;">Projects</span>
+      <button class="btn" style="font-size:10px;padding:0.4rem 0.9rem;" onclick="startNew()">+ Add</button>
+    </div>
+    <div id="adminList"></div>
+    <div id="projForm" style="display:none;border:1px solid var(--border);padding:1.25rem;margin-bottom:1rem;border-radius:4px;background:var(--bg);">
+      <p class="form-label" style="margin-bottom:1rem;color:var(--accent);">Editing project</p>
+      <input type="hidden" id="editIdx" value="-1">
+      <div class="form-group"><label class="form-label">Subject / Course</label><input type="text" id="fSubject" class="form-input" /></div>
+      <div class="form-group"><label class="form-label">Project title</label><input type="text" id="fTitle" class="form-input" /></div>
+      <div class="form-group"><label class="form-label">Grade (e.g. 20/20)</label><input type="text" id="fGrade" class="form-input mono" placeholder="e.g. 20/20 or leave blank" /></div>
+      <div class="form-group"><label class="form-label">Description</label><textarea id="fDesc" class="form-input"></textarea></div>
+      <div class="form-group"><label class="form-label">Tags (comma-separated)</label><input type="text" id="fTags" class="form-input" /></div>
+      <div class="form-group">
+        <label class="form-label">OneDrive file links</label>
+        <div id="fileInputs"></div>
+        <button class="btn" style="font-size:10px;padding:0.4rem 0.9rem;margin-top:0.4rem;" onclick="addFileRow()">+ Add file</button>
+      </div>
+      <div style="display:flex;gap:0.5rem;margin-top:0.5rem;">
+        <button class="btn btn-primary" onclick="saveProj()">Save</button>
+        <button class="btn" onclick="cancelEdit()">Cancel</button>
+      </div>
+    </div>
+    <div style="margin-top:2rem;padding-top:1.5rem;border-top:1px solid var(--border);">
+      <p class="form-label" style="margin-bottom:0.5rem;">Export config</p>
+      <textarea id="exportBox" class="form-input mono" style="min-height:100px;font-size:10px;" readonly></textarea>
+      <button class="btn" style="margin-top:0.5rem;font-size:10px;" onclick="doExport()">Generate export</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const CONFIG = {
+  password: "wirin2025",
+  projects: [
+    {
+      subject: "Investment Management",
+      title: "ASX Portfolio Optimisation & Risk Analysis",
+      grade: "100%",
+      gradeType: "perfect",
+      desc: "Quantitative analysis of six ASX-listed companies (RIO, WDS, GMG, WES, ANZ, BHP). Calculated expected returns, standard deviations, and full correlation matrices. Constructed an optimal two-asset portfolio (RIO + GMG) using mean-variance optimisation with a risk aversion factor of 3.25 on a $3M investment.",
+      tags: ["Portfolio Optimisation", "Mean-Variance", "ASX", "CAPM", "Correlation", "Risk Analysis"],
+      files: [
+        { name: "Investment Management Report.docx", url: "PASTE_ONEDRIVE_LINK", type: "docx" }
+      ]
+    },
+    {
+      subject: "25743 Advanced Corporate Valuation",
+      title: "Telstra Group — Equity Valuation & BUY Recommendation",
+      grade: "98.75%",
+      gradeType: "hd",
+      desc: "Full equity valuation of Telstra (ASX: TLS) for the Premium Diversified Fund. Porter's Five Forces industry analysis combined with EV/EBITDA relative valuation to derive a target price of $4.49 vs market price of $4.20 — issuing a BUY recommendation. Supported by comparable peer analysis and detailed financial modelling.",
+      tags: ["Equity Valuation", "EV/EBITDA", "Porter's Five Forces", "ASX", "Investment Research", "Telstra"],
+      files: [
+        { name: "Valuation Report.docx", url: "PASTE_ONEDRIVE_LINK", type: "docx" },
+        { name: "Valuation Presentation.pptx", url: "PASTE_ONEDRIVE_LINK", type: "pptx" },
+        { name: "Calculations.xlsx", url: "PASTE_ONEDRIVE_LINK", type: "xlsx" }
+      ]
+    },
+    {
+      subject: "25743 Advanced Corporate Valuation",
+      title: "Telstra Group — DCF Valuation & SELL Recommendation",
+      grade: "92.5%",
+      gradeType: "hd",
+      desc: "DCF valuation of Telstra (ASX: TLS) using a WACC of 6.92% and a 5-year high growth phase (3.15%) followed by a stable terminal growth rate of 2%. Derived an implied share price of $4.30 vs market price of $4.60 — issuing a SELL recommendation. Included detailed FCFF estimation, normalised capex, acquisition adjustments, and NCWC analysis.",
+      tags: ["DCF Valuation", "WACC", "FCFF", "CAPM", "Terminal Value", "ASX", "Telstra"],
+      files: [
+        { name: "Telstra DCF Report.docx", url: "PASTE_ONEDRIVE_LINK", type: "docx" }
+      ]
+    },
+    {
+      subject: "25765 Corporate Finance",
+      title: "BHP Capital Structure — Critical AI Audit",
+      grade: "90%",
+      gradeType: "hd",
+      desc: "Critical evaluation of an AI-generated capital structure analysis for BHP Group. Verified WACC (8.59%) and CAPM inputs, then exposed a core methodological flaw — the AI mixed book-value debt with market-value equity, understating leverage from 32% to 15%. Applied trade-off theory and pecking-order theory to deliver a corrected assessment.",
+      tags: ["Capital Structure", "WACC", "CAPM", "BHP", "AI Auditing", "Corporate Finance"],
+      files: [
+        { name: "BHP Capital Structure Report.docx", url: "PASTE_ONEDRIVE_LINK", type: "docx" }
+      ]
+    },
+    {
+      subject: "25881 AI-Integrated Sustainable Finance",
+      title: "ESG NLP Sentiment Analysis Pipeline",
+      grade: "82%",
+      gradeType: "hd",
+      desc: "End-to-end NLP pipeline in Python for analysing ESG sentiment from sustainability reports. Applied LDA topic modelling to extract key themes, then compared VADER and TextBlob sentiment classifiers. Extended with BERTopic exploration and named entity recognition.",
+      tags: ["Python", "NLP", "LDA", "VADER", "ESG", "TextBlob", "Machine Learning"],
+      files: [
+        { name: "ESG NLP Sentiment Analysis.ipynb", url: "PASTE_ONEDRIVE_LINK", type: "ipynb" }
+      ]
+    },
+    {
+      subject: "25881 AI-Integrated Sustainable Finance",
+      title: "Financial Time Series Anomaly Detection",
+      grade: null,
+      gradeType: "pending",
+      desc: "Quantitative anomaly detection framework applied to Plug Power Inc. (PLUG) using Python. Built a composite detection pipeline combining DBSCAN clustering, GARCH volatility modelling, CUSUM structural break analysis, and ADF stationarity tests on live market data pulled via yfinance.",
+      tags: ["Python", "Time Series", "GARCH", "DBSCAN", "scikit-learn", "Anomaly Detection", "Quant Finance"],
+      files: [
+        { name: "Anomaly Detection.ipynb", url: "PASTE_ONEDRIVE_LINK", type: "ipynb" }
+      ]
+    }
+  ]
+};
+let state = JSON.parse(localStorage.getItem('wk_portfolio') || 'null') || { password: CONFIG.password, projects: CONFIG.projects };
+let currentIdx = null;
+let sessionOpen = sessionStorage.getItem('wk_unlocked') === '1';
+let adminAuth = false;
+
+function saveState() { localStorage.setItem('wk_portfolio', JSON.stringify(state)); }
+function extType(n) { const e = n.split('.').pop().toLowerCase(); return {pdf:'pdf',docx:'docx',doc:'docx',pptx:'pptx',ppt:'pptx',xlsx:'xlsx',xls:'xlsx',ipynb:'ipynb'}[e]||'file'; }
+
+function gradeBadgeHTML(grade, type) {
+  if (!grade) return `<span class="grade-badge grade-pending">Result pending</span>`;
+  const cls = type === 'bonus' ? 'grade-bonus' : type === 'perfect' ? 'grade-perfect' : 'grade-hd';
+  const prefix = type === 'bonus' ? '★ ' : '';
+  return `<span class="grade-badge ${cls}">${prefix}${grade}</span>`;
+}
+
+function renderProjects() {
+  const list = document.getElementById('projectsList');
+  list.innerHTML = '';
+  state.projects.forEach((p, i) => {
+    const row = document.createElement('div');
+    row.className = 'project-row';
+    row.onclick = () => openProject(i);
+    const [first, ...rest] = p.tags;
+    row.innerHTML = `
+      <div class="project-num">0${i+1}</div>
+      <div class="project-body">
+        <div class="project-subject">${p.subject}</div>
+        <div class="project-title">${p.title}</div>
+        <div class="project-desc">${p.desc}</div>
+        <div class="project-tags">
+          ${first ? `<span class="tag tag-green">${first}</span>` : ''}
+          ${rest.map(t=>`<span class="tag">${t}</span>`).join('')}
+        </div>
+      </div>
+      <div class="project-right">
+        ${gradeBadgeHTML(p.grade, p.gradeType)}
+        <div class="lock-icon">🔒</div>
+        <div class="file-count">${p.files.length} file${p.files.length!==1?'s':''}</div>
+      </div>
+    `;
+    list.appendChild(row);
+  });
+}
+
+function openProject(i) {
+  currentIdx = i;
+  const p = state.projects[i];
+  document.getElementById('modalSubject').textContent = p.subject;
+  document.getElementById('modalTitle').textContent = p.title;
+  document.getElementById('modalGrade').innerHTML = gradeBadgeHTML(p.grade, p.gradeType);
+  document.getElementById('modalDesc').textContent = p.desc;
+  document.getElementById('pwInput').value = '';
+  document.getElementById('pwError').classList.remove('show');
+  if (sessionOpen) { showFiles(p); } else {
+    document.getElementById('modalUnlocked').style.display = 'none';
+    document.getElementById('modalLocked').style.display = 'block';
+  }
+  document.getElementById('modalBackdrop').classList.add('open');
+}
+
+function showFiles(p) {
+  const cont = document.getElementById('modalFiles');
+  cont.innerHTML = '';
+  if (!p.files || !p.files.length) {
+    cont.innerHTML = '<p style="font-size:13px;color:var(--muted);">No files attached yet.</p>';
+  } else {
+    p.files.forEach(f => {
+      const t = f.type || extType(f.name);
+      const a = document.createElement('a');
+      const validUrl = f.url && !f.url.includes('PASTE_ONEDRIVE_LINK');
+      a.href = validUrl ? f.url : '#';
+      if (validUrl) { a.target = '_blank'; a.rel = 'noopener noreferrer'; }
+      a.className = 'file-link';
+      a.innerHTML = `<span class="file-type-badge ft-${t}">${t.toUpperCase()}</span><span style="flex:1;">${f.name}</span><span style="opacity:0.4;font-size:13px;">↗</span>`;
+      cont.appendChild(a);
+    });
+  }
+  document.getElementById('modalUnlocked').style.display = 'block';
+  document.getElementById('modalLocked').style.display = 'none';
+}
+
+function checkPw() {
+  if (document.getElementById('pwInput').value.trim() === state.password) {
+    sessionOpen = true; sessionStorage.setItem('wk_unlocked', '1');
+    showFiles(state.projects[currentIdx]);
+  } else {
+    document.getElementById('pwError').classList.add('show');
+    document.getElementById('pwInput').value = ''; document.getElementById('pwInput').focus();
+  }
+}
+
+document.getElementById('pwInput').addEventListener('keydown', e => { if (e.key === 'Enter') checkPw(); });
+document.getElementById('modalClose').onclick = () => document.getElementById('modalBackdrop').classList.remove('open');
+document.getElementById('modalBackdrop').onclick = e => { if (e.target === document.getElementById('modalBackdrop')) document.getElementById('modalBackdrop').classList.remove('open'); };
+
+function toggleAdmin() {
+  if (!adminAuth) {
+    const pw = prompt('Admin password:');
+    if (pw !== state.password) { alert('Wrong password.'); return; }
+    adminAuth = true; document.getElementById('adminPw').value = state.password; renderAdminList();
+  }
+  document.getElementById('adminPanel').classList.toggle('open');
+}
+
+function renderAdminList() {
+  const list = document.getElementById('adminList'); list.innerHTML = '';
+  state.projects.forEach((p, i) => {
+    const item = document.createElement('div'); item.className = 'admin-proj-item';
+    item.innerHTML = `
+      <span style="font-size:12px;flex:1;">${p.title.substring(0,36)}${p.title.length>36?'…':''}</span>
+      <div style="display:flex;gap:0.4rem;flex-shrink:0;">
+        <button class="btn" style="font-size:10px;padding:0.3rem 0.7rem;" onclick="editProj(${i})">Edit</button>
+        <button class="btn" style="font-size:10px;padding:0.3rem 0.7rem;border-color:var(--danger);color:var(--danger);" onclick="delProj(${i})">Del</button>
+      </div>`;
+    list.appendChild(item);
+  });
+}
+
+function startNew() {
+  document.getElementById('editIdx').value = -1;
+  ['fSubject','fTitle','fGrade','fDesc','fTags'].forEach(id => document.getElementById(id).value = '');
+  document.getElementById('fileInputs').innerHTML = ''; addFileRow();
+  document.getElementById('projForm').style.display = 'block';
+}
+
+function editProj(i) {
+  const p = state.projects[i];
+  document.getElementById('editIdx').value = i;
+  document.getElementById('fSubject').value = p.subject || '';
+  document.getElementById('fTitle').value = p.title || '';
+  document.getElementById('fGrade').value = p.grade || '';
+  document.getElementById('fDesc').value = p.desc || '';
+  document.getElementById('fTags').value = (p.tags||[]).join(', ');
+  document.getElementById('fileInputs').innerHTML = '';
+  (p.files||[]).forEach(f => addFileRow(f.name, f.url));
+  if (!p.files||!p.files.length) addFileRow();
+  document.getElementById('projForm').style.display = 'block';
+}
+
+function addFileRow(name='', url='') {
+  const fi = document.getElementById('fileInputs');
+  const row = document.createElement('div'); row.className = 'file-entry';
+  row.innerHTML = `<input type="text" class="form-input" placeholder="filename.pdf" value="${name}" style="width:38%;"><input type="text" class="form-input mono" placeholder="OneDrive share URL" value="${url}" style="flex:1;font-size:11px;"><button class="btn-icon" onclick="this.parentElement.remove()">✕</button>`;
+  fi.appendChild(row);
+}
+
+function saveProj() {
+  const title = document.getElementById('fTitle').value.trim();
+  if (!title) { alert('Title required'); return; }
+  const rows = document.getElementById('fileInputs').querySelectorAll('.file-entry');
+  const files = [];
+  rows.forEach(r => { const ins = r.querySelectorAll('input'); if (ins[0].value.trim()&&ins[1].value.trim()) files.push({name:ins[0].value.trim(),url:ins[1].value.trim(),type:extType(ins[0].value.trim())}); });
+  const gradeVal = document.getElementById('fGrade').value.trim();
+  const proj = { subject: document.getElementById('fSubject').value.trim(), title, grade: gradeVal||null, gradeType: gradeVal ? 'hd' : 'pending', desc: document.getElementById('fDesc').value.trim(), tags: document.getElementById('fTags').value.split(',').map(t=>t.trim()).filter(Boolean), files };
+  const idx = parseInt(document.getElementById('editIdx').value);
+  if (idx===-1) state.projects.push(proj); else state.projects[idx]=proj;
+  const pw = document.getElementById('adminPw').value.trim(); if (pw) state.password = pw;
+  saveState(); renderProjects(); renderAdminList(); document.getElementById('projForm').style.display='none';
+}
+
+function delProj(i) { if (!confirm('Delete?')) return; state.projects.splice(i,1); saveState(); renderProjects(); renderAdminList(); }
+function cancelEdit() { document.getElementById('projForm').style.display='none'; }
+function doExport() { document.getElementById('exportBox').value=`const CONFIG = ${JSON.stringify(state,null,2)};`; }
+
+renderProjects();
+</script>
+</body>
+</html>
